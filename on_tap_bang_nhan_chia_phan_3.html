@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ôn tập bảng nhân và chia 2–6 – Phần 3</title>
+<style>
+:root{--ink:#26324d;--muted:#68748d;--pink:#ff70ad;--teal:#35c9bd;--purple:#8978ef}
+*{box-sizing:border-box}body{margin:0;padding:18px;font-family:Nunito,"Trebuchet MS",Arial,sans-serif;color:var(--ink);background:radial-gradient(circle at 8% 8%,#ffe1ef,transparent 28%),radial-gradient(circle at 95% 8%,#d9f8f2,transparent 26%),#f5f6ff;min-height:100vh}
+.wrap{max-width:820px;margin:auto}.hero{text-align:center;padding:18px 8px}.badge{display:inline-block;background:white;border:2px solid #eee8ff;border-radius:99px;padding:7px 14px;color:#7968d8;font-size:13px;font-weight:900}
+h1{font-size:clamp(27px,5vw,42px);line-height:1.12;margin:12px 0 6px}.hero p{color:var(--muted);margin:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.stat{background:white;border-radius:17px;padding:12px;text-align:center;box-shadow:0 6px 18px #35436b10}.stat b{display:block;font-size:22px}.stat span{font-size:11px;color:var(--muted);font-weight:900}
+.panel{background:white;border-radius:24px;padding:clamp(18px,4vw,30px);box-shadow:0 12px 32px #35436b14}
+.top{display:flex;justify-content:space-between;gap:8px;font-weight:900;color:var(--muted);font-size:14px}.tag{background:#fff0f7;color:#d94e91;border-radius:30px;padding:6px 12px}
+.progress{height:10px;background:#edf0f8;border-radius:30px;overflow:hidden;margin:13px 0 25px}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--purple),var(--teal));transition:width .2s}
+.question{text-align:center;font-size:clamp(38px,9vw,58px);font-weight:1000;margin:22px 0}
+.entry{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap}
+.entry input{width:210px;max-width:60%;padding:15px 12px;border:2px solid #dcdcf2;border-radius:15px;font-size:27px;text-align:center;font-weight:1000;color:var(--ink);outline:none}
+.entry input:focus{border-color:var(--purple);box-shadow:0 0 0 4px #8978ef22}
+button{border:0;border-radius:14px;padding:14px 19px;font-size:15px;font-weight:1000;cursor:pointer}
+.check{background:var(--teal);color:#073e3a;box-shadow:0 5px 0 #1ba99e}.primary{background:linear-gradient(100deg,#8978ef,#6c8df5);color:white;box-shadow:0 5px 0 #6558c5}.secondary{background:#f0efff;color:#6d60c8}
+button:disabled{opacity:.45;cursor:not-allowed}
+.feedback{min-height:62px;margin:20px 0 10px;padding:14px 16px;border-radius:15px;background:#f6f7fc;color:var(--muted);font-weight:800;line-height:1.5}
+.good{background:#e8faf2;color:#087b59}.bad{background:#fff0f2;color:#bd4057}
+.actions{display:flex;justify-content:space-between;gap:10px;margin-top:14px}.note{text-align:center;color:var(--muted);font-size:13px;margin:16px 0}
+.result{display:none;text-align:center}.result .emoji{font-size:55px}.result h2{font-size:29px;margin:4px}.big{font-size:46px;font-weight:1000;color:#7567dc;margin:10px}
+@media(max-width:480px){body{padding:11px}.actions button{flex:1;padding:12px 8px}.entry input{width:160px}}
+</style></head>
+<body><div class="wrap">
+<header class="hero"><div class="badge">🌟 LUYỆN TẬP TOÁN • PHẦN 3 • 33 CÂU</div>
+<h1>Thử thách bảng nhân<br>& bảng chia 2–6</h1><p>Tự tính và điền kết quả – không có đáp án gợi ý!</p></header>
+<div class="stats"><div class="stat"><b id="done">0/33</b><span>CÂU ĐÃ LÀM</span></div><div class="stat"><b id="score">0</b><span>TRẢ LỜI ĐÚNG</span></div><div class="stat"><b id="accuracy">0%</b><span>ĐỘ CHÍNH XÁC</span></div></div>
+<main class="panel" id="quiz"><div class="top"><span id="counter">Câu 1 / 33</span><span id="kind" class="tag">BẢNG NHÂN</span></div>
+<div class="progress"><div class="bar" id="bar"></div></div><div class="question" id="question">2 × 3 = ?</div>
+<div class="entry"><input id="userAnswer" type="number" inputmode="numeric" min="0" step="1" placeholder="Nhập số" aria-label="Nhập đáp án"><button class="check" id="checkBtn" type="button">Kiểm tra ✓</button></div>
+<div class="feedback" id="feedback">✏️ Con hãy tự tính rồi nhập kết quả vào ô trống nhé!</div>
+<div class="actions"><button class="secondary" id="restartBtn" type="button">↻ Làm lại</button><button class="primary" id="nextBtn" type="button" disabled>Câu tiếp theo →</button></div></main>
+<section class="panel result" id="result"><div class="emoji">🏆</div><h2>Hoàn thành thử thách!</h2><div class="big" id="finalScore"></div><p id="summary"></p><button class="primary" id="againBtn" type="button">🔀 Xáo trộn và luyện tập lại</button></section>
+<p class="note">Mỗi lần mở trang hoặc làm lại, câu hỏi sẽ được xáo trộn. Trên iPhone, hãy mở tệp bằng Safari để dùng đầy đủ tương tác.</p>
+</div>
+<script>
+"use strict";
+const QUESTIONS=[{"a": "2 × 2", "v": 4, "kind": "BẢNG NHÂN", "ex": "2 × 2 = 4."}, {"a": "6 ÷ 2", "v": 3, "kind": "BẢNG CHIA", "ex": "6 ÷ 2 = 3, vì 2 × 3 = 6."}, {"a": "2 × 5", "v": 10, "kind": "BẢNG NHÂN", "ex": "2 × 5 = 10."}, {"a": "12 ÷ 2", "v": 6, "kind": "BẢNG CHIA", "ex": "12 ÷ 2 = 6, vì 2 × 6 = 12."}, {"a": "2 × 8", "v": 16, "kind": "BẢNG NHÂN", "ex": "2 × 8 = 16."}, {"a": "18 ÷ 2", "v": 9, "kind": "BẢNG CHIA", "ex": "18 ÷ 2 = 9, vì 2 × 9 = 18."}, {"a": "3 × 1", "v": 3, "kind": "BẢNG NHÂN", "ex": "3 × 1 = 3."}, {"a": "6 ÷ 3", "v": 2, "kind": "BẢNG CHIA", "ex": "6 ÷ 3 = 2, vì 3 × 2 = 6."}, {"a": "3 × 4", "v": 12, "kind": "BẢNG NHÂN", "ex": "3 × 4 = 12."}, {"a": "15 ÷ 3", "v": 5, "kind": "BẢNG CHIA", "ex": "15 ÷ 3 = 5, vì 3 × 5 = 15."}, {"a": "3 × 7", "v": 21, "kind": "BẢNG NHÂN", "ex": "3 × 7 = 21."}, {"a": "24 ÷ 3", "v": 8, "kind": "BẢNG CHIA", "ex": "24 ÷ 3 = 8, vì 3 × 8 = 24."}, {"a": "3 × 10", "v": 30, "kind": "BẢNG NHÂN", "ex": "3 × 10 = 30."}, {"a": "4 ÷ 4", "v": 1, "kind": "BẢNG CHIA", "ex": "4 ÷ 4 = 1, vì 4 × 1 = 4."}, {"a": "4 × 3", "v": 12, "kind": "BẢNG NHÂN", "ex": "4 × 3 = 12."}, {"a": "16 ÷ 4", "v": 4, "kind": "BẢNG CHIA", "ex": "16 ÷ 4 = 4, vì 4 × 4 = 16."}, {"a": "4 × 6", "v": 24, "kind": "BẢNG NHÂN", "ex": "4 × 6 = 24."}, {"a": "28 ÷ 4", "v": 7, "kind": "BẢNG CHIA", "ex": "28 ÷ 4 = 7, vì 4 × 7 = 28."}, {"a": "4 × 9", "v": 36, "kind": "BẢNG NHÂN", "ex": "4 × 9 = 36."}, {"a": "40 ÷ 4", "v": 10, "kind": "BẢNG CHIA", "ex": "40 ÷ 4 = 10, vì 4 × 10 = 40."}, {"a": "5 × 2", "v": 10, "kind": "BẢNG NHÂN", "ex": "5 × 2 = 10."}, {"a": "15 ÷ 5", "v": 3, "kind": "BẢNG CHIA", "ex": "15 ÷ 5 = 3, vì 5 × 3 = 15."}, {"a": "5 × 5", "v": 25, "kind": "BẢNG NHÂN", "ex": "5 × 5 = 25."}, {"a": "30 ÷ 5", "v": 6, "kind": "BẢNG CHIA", "ex": "30 ÷ 5 = 6, vì 5 × 6 = 30."}, {"a": "5 × 8", "v": 40, "kind": "BẢNG NHÂN", "ex": "5 × 8 = 40."}, {"a": "45 ÷ 5", "v": 9, "kind": "BẢNG CHIA", "ex": "45 ÷ 5 = 9, vì 5 × 9 = 45."}, {"a": "6 × 1", "v": 6, "kind": "BẢNG NHÂN", "ex": "6 × 1 = 6."}, {"a": "12 ÷ 6", "v": 2, "kind": "BẢNG CHIA", "ex": "12 ÷ 6 = 2, vì 6 × 2 = 12."}, {"a": "6 × 4", "v": 24, "kind": "BẢNG NHÂN", "ex": "6 × 4 = 24."}, {"a": "30 ÷ 6", "v": 5, "kind": "BẢNG CHIA", "ex": "30 ÷ 6 = 5, vì 6 × 5 = 30."}, {"a": "6 × 7", "v": 42, "kind": "BẢNG NHÂN", "ex": "6 × 7 = 42."}, {"a": "48 ÷ 6", "v": 8, "kind": "BẢNG CHIA", "ex": "48 ÷ 6 = 8, vì 6 × 8 = 48."}, {"a": "6 × 10", "v": 60, "kind": "BẢNG NHÂN", "ex": "6 × 10 = 60."}];
+const $=id=>document.getElementById(id);
+let deck=[],pos=0,right=0,done=0,locked=false;
+function shuffle(list){const a=list.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function updateStats(){$("done").textContent=done+"/"+deck.length;$("score").textContent=right;$("accuracy").textContent=(done?Math.round(right/done*100):0)+"%";}
+function showQuestion(){
+ locked=false;const q=deck[pos];
+ $("counter").textContent="Câu "+(pos+1)+" / "+deck.length;
+ $("kind").textContent=q.kind;$("question").textContent=q.a+" = ?";
+ $("bar").style.width=(pos/deck.length*100)+"%";
+ $("feedback").className="feedback";$("feedback").textContent="✏️ Con hãy tự tính rồi nhập kết quả vào ô trống nhé!";
+ $("userAnswer").value="";$("userAnswer").disabled=false;$("checkBtn").disabled=false;
+ $("nextBtn").disabled=true;$("nextBtn").textContent=pos===deck.length-1?"Xem kết quả 🏆":"Câu tiếp theo →";
+ updateStats();$("userAnswer").focus();
+}
+function start(){deck=shuffle(QUESTIONS);pos=0;right=0;done=0;locked=false;$("quiz").style.display="block";$("result").style.display="none";showQuestion();}
+function checkAnswer(){
+ if(locked)return;
+ const field=$("userAnswer"),raw=field.value.trim();
+ if(raw===""){$("feedback").className="feedback bad";$("feedback").textContent="Con chưa nhập đáp án. Hãy điền một số nhé!";field.focus();return;}
+ const val=Number(raw);if(!Number.isFinite(val))return;
+ const q=deck[pos];locked=true;done++;field.disabled=true;$("checkBtn").disabled=true;
+ if(val===q.v){right++;$("feedback").className="feedback good";$("feedback").textContent="🎉 Chính xác! "+q.ex+" Con làm tốt lắm!";}
+ else{$("feedback").className="feedback bad";$("feedback").textContent="💪 Chưa đúng. Đáp án đúng là "+q.v+". "+q.ex+" Hãy ghi nhớ nhé!";}
+ $("bar").style.width=((pos+1)/deck.length*100*1)+"%";$("nextBtn").disabled=false;updateStats();
+}
+function goNext(){if(!locked)return;if(pos<deck.length-1){pos++;showQuestion();}else finish();}
+function finish(){
+ $("quiz").style.display="none";$("result").style.display="block";
+ $("finalScore").textContent=right+"/"+deck.length;
+ const pct=Math.round(right/deck.length*100);
+ $("summary").textContent=pct===100?"Xuất sắc! Con đã nắm rất vững các bảng nhân và chia từ 2 đến 6.":pct>=85?"Rất tốt! Hãy luyện thêm những phép tính còn nhầm nhé.":pct>=65?"Khá lắm! Con hãy xem lại các câu sai và thử sức thêm nhé.":"Đừng nản lòng! Luyện tập thêm từng ngày, con sẽ tiến bộ.";
+}
+$("checkBtn").addEventListener("click",checkAnswer);
+$("userAnswer").addEventListener("keydown",e=>{if(e.key==="Enter")checkAnswer();});
+$("nextBtn").addEventListener("click",goNext);$("restartBtn").addEventListener("click",start);$("againBtn").addEventListener("click",start);
+start();
+</script></body></html>
